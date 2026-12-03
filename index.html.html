@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مغامرة المصباح السحري - النظام الثنائي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f7;--card:#fff;--ink:#4a1d5c;--pink:#ff5fa2;--violet:#8e5bff;--mint:#22c58b;--red:#ff4d6d;--gold:#ffc83d;--soft:#f6e3ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1236;--card:#3b1c4d;--ink:#fde7ff;--soft:#4d2763}}
+:root[data-theme="dark"]{--bg:#2a1236;--card:#3b1c4d;--ink:#fde7ff;--soft:#4d2763}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;background-image:radial-gradient(circle at 10% 10%,#ffd1e8 0,transparent 30%),radial-gradient(circle at 90% 90%,#d9c6ff 0,transparent 30%)}
+.wrap{max-width:620px;margin:0 auto;padding:14px}
+.card{background:var(--card);border-radius:28px;padding:20px;box-shadow:0 10px 0 #e9b8ff55,0 14px 30px #8e5bff22;text-align:center}
+h1{font-size:30px;margin:6px 0;line-height:1.3;color:var(--violet)}
+p{line-height:1.8;margin:6px 0}
+.btn{font-family:inherit;font-weight:900;font-size:20px;border:0;border-radius:20px;padding:12px 28px;color:#fff;background:linear-gradient(135deg,var(--pink),var(--violet));cursor:pointer;box-shadow:0 6px 0 #5b2fc4;margin-top:12px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #5b2fc4}
+.btn:focus-visible,.opt:focus-visible,.mute:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.hide{display:none!important}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.bar{flex:1;height:16px;background:var(--soft);border-radius:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .4s}
+.chip{background:var(--card);border-radius:14px;padding:4px 12px;font-weight:900;white-space:nowrap}
+.mute{background:var(--card);border:0;border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer}
+.lampbox{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:8px}
+.lamp{font-size:54px;filter:grayscale(1) opacity(.45);transition:.3s}
+.lamp.on{filter:none;transform:scale(1.15);text-shadow:0 0 30px var(--gold)}
+.sw{font-size:34px;font-weight:900;direction:ltr;min-width:46px;background:var(--soft);border-radius:14px;padding:0 10px}
+.q{font-size:22px;font-weight:900;line-height:1.7;margin:6px 0}
+.vis{font-size:34px;font-weight:900;letter-spacing:6px;direction:ltr;margin:6px 0;background:var(--soft);border-radius:16px;padding:6px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{font-family:inherit;font-weight:700;font-size:19px;padding:12px;border-radius:18px;border:3px solid var(--soft);background:var(--card);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--pink)}
+.opt.ok{background:var(--mint);border-color:var(--mint);color:#fff}
+.opt.no{background:var(--red);border-color:var(--red);color:#fff;animation:shake .4s}
+.opt[disabled]{cursor:default}
+.fb{margin-top:12px;font-weight:900;font-size:20px;min-height:30px}
+.ex{font-size:17px;font-weight:500}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pop{position:fixed;top:-30px;font-size:28px;pointer-events:none;animation:fall 1.6s linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.stars{font-size:44px;margin:6px 0}
+.big{font-size:56px;font-weight:900;color:var(--pink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="start" class="card">
+<div style="font-size:64px">💡🎀</div>
+<h1>مغامرة المصباح السحري</h1>
+<p>النظام الثنائي - الصف السادس<br>الدرس الأول: كيف يعمل الحاسوب من الداخل؟</p>
+<p>40 سؤالاً مختلفاً. أجيبي صح لتُضيئي المصباح وتجمعي النجوم! ⭐</p>
+<button class="btn" id="go">يلا نبدأ 🚀</button>
+</div>
+
+<div id="game" class="hide">
+<div class="top">
+<button class="mute" id="mute" aria-label="تشغيل أو إيقاف الصوت">🔊</button>
+<div class="bar"><i id="pr"></i></div>
+<div class="chip" id="cnt">1/40</div>
+<div class="chip">⭐ <span id="sc">0</span></div>
+</div>
+<div class="card">
+<div class="lampbox"><div class="lamp" id="lamp">💡</div><div class="sw" id="sw">0</div></div>
+<div class="q" id="q"></div>
+<div class="vis hide" id="vis"></div>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb" aria-live="polite"></div>
+<button class="btn hide" id="next">السؤال التالي ➡️</button>
+</div>
+</div>
+
+<div id="end" class="card hide">
+<div class="stars" id="stars"></div>
+<h1 id="etitle"></h1>
+<div class="big"><span id="fs">0</span> / 40</div>
+<p id="emsg"></p>
+<button class="btn" id="again">العبي مرة أخرى 🔁</button>
+</div>
+</div>
+
+<script>
+// [السؤال، الخيارات، رقم الإجابة الصحيحة، شرح قصير، عرض مرئي]
+const TF=["صح","خطأ"];
+const Q=[
+["نظام العد الذي نستخدمه في حياتنا اليومية في البيع والشراء هو:",["العشري","الثنائي","نظام الألوان","نظام الصوت"],0,"النظام العشري يستخدمه الإنسان في حياته اليومية."],
+["كم رقماً يتكون منه النظام العشري؟",["2","8","10","16"],2,"الأرقام من 0 إلى 9، أي عشرة أرقام."],
+["أي رقم من هذه الأرقام ليس من أرقام النظام الثنائي؟",["0","1","7","كلها ثنائية"],2,"النظام الثنائي فيه الرقمان 0 و 1 فقط."],
+["النظام الذي يستخدمه الحاسوب في عمله لتمثيل البيانات هو:",["العشري","الثنائي","الأبجدي","الملوّن"],1,"الحاسوب يستخدم النظام الثنائي."],
+["الحاسوب يستخدم النظام العشري لتمثيل البيانات داخله.",TF,1,"الحاسوب يستخدم النظام الثنائي، أما العشري فيستخدمه الإنسان."],
+["كم رقماً يتكون منه النظام الثنائي؟",["1","2","5","10"],1,"رقمان فقط: 0 و 1."],
+["ما هما رقما النظام الثنائي؟",["1 و 2","0 و 2","0 و 1","1 و 10"],2,""],
+["في الدارة الكهربائية البسيطة، أغلقنا المفتاح. ماذا يحدث للمصباح؟",["يضيء","ينطفئ","ينكسر","يتغير لونه"],0,"إغلاق المفتاح يوصل التيار فيضيء المصباح.","🔘 ⬅ 💡"],
+["في الدارة الكهربائية البسيطة، فتحنا المفتاح. ماذا يحدث للمصباح؟",["يضيء","ينطفئ","يصبح أقوى","لا شيء"],1,"فتح المفتاح يقطع التيار فينطفئ المصباح."],
+["الرمز (1) في الدارة يعني أن المصباح:",["مطفأ","مضيء","مكسور","غير موجود"],1,""],
+["الرمز (0) في الدارة يعني أن المصباح:",["مضيء","مطفأ","يتحرك","كبير"],1,""],
+["إغلاق الدارة الكهربائية يعني:",["وصل التيار الكهربائي","قطع التيار الكهربائي","إطفاء الحاسوب","فصل البطارية"],0,""],
+["فتح الدارة الكهربائية يعني:",["وصل التيار الكهربائي","فصل (قطع) التيار الكهربائي","زيادة الضوء","تغيير المصباح"],1,""],
+["المفتاح مغلق. ما رمز حالة المصباح؟",["0","1","2","لا رمز له"],1,"مفتاح مغلق = مصباح مضيء = 1"],
+["المفتاح مفتوح. ما رمز حالة المصباح؟",["0","1","2","3"],0,"مفتاح مفتوح = مصباح مطفأ = 0"],
+["كم حالة للدارة الكهربائية في النشاط؟",["حالة واحدة","حالتان","ثلاث حالات","عشر حالات"],1,"إما الفصل (0) وإما الوصل (1)."],
+["من ماذا تتكون الدارة الكهربائية في النشاط الأول؟",["مصباح ومفتاح وبطارية","مصباح وشاشة وفأرة","مفتاح وطابعة وكاميرا","بطارية وسماعة وشاشة"],0,""],
+["قوة البطارية المستخدمة في النشاط الأول:",["3 فولت","10 فولت","100 فولت","1 فولت"],0,""],
+["لماذا يستخدم الحاسوب الرمزين 0 و 1؟",["لأنه يعمل بالطاقة الكهربائية ويميز حالتين فقط","لأن الأرقام الأخرى غير موجودة","لأنه لا يحب الأرقام","لأن الشاشة صغيرة"],0,"يميز الحاسوب حالة الفصل وحالة الوصل فقط."],
+["الرقم (1) في النظام الثنائي يعبّر عن:",["وجود قيمة كهربائية","عدم وجود قيمة كهربائية","الرقم عشرة","نهاية البرنامج"],0,""],
+["الرقم (0) في النظام الثنائي يعبّر عن:",["وجود قيمة كهربائية","عدم وجود قيمة كهربائية","الرقم واحد","بداية البرنامج"],1,""],
+["الدارة المفتوحة يمر فيها التيار الكهربائي.",TF,1,"الدارة المفتوحة يُقطع فيها التيار."],
+["الرمز (1) يرمز لحالة الوصل في الدارة.",TF,0,""],
+["اسم الحالة الواحدة من الرقمين (0 أو 1) هو:",["بايت","بت (Bit)","فولت","مفتاح"],1,"كل رقم ثنائي واحد يسمى بت."],
+["كل ثماني حالات (8 بت) يسمى:",["بت","بايت (Byte)","دارة","بطارية"],1,""],
+["كم بت يوجد في البايت الواحد؟",["2","4","8","10"],2,"البايت = 8 بت."],
+["في نشاط البت والبايت، كم طالباً وقف أمام الصف مع دارته؟",["2","5","8","10"],2,"وقف 8 طلاب، وكل طالب يمثل بتاً."],
+["كم تجربة سجّلنا في نشاط البت والبايت؟",["3","5","8","10"],1,""],
+["كل تجربة في الجدول تتكون من كم رقماً ثنائياً؟",["2","5","8","10"],2,"ثمانية أرقام، أي بايت واحد."],
+["كم بتاً في هذا الصف من الأرقام الثنائية؟",["4","6","8","10"],2,"عدّي الخانات: ثماني خانات = 8 بت.","1 0 1 1 0 0 1 0"],
+["كم مصباحاً مضيئاً في هذا الصف؟ (الرقم 1 = مضيء)",["1","2","3","6"],1,"عدد الرقم 1 هو اثنان.","0 0 1 0 1 0 0 0"],
+["كم مصباحاً مطفأ في هذا الصف؟ (الرقم 0 = مطفأ)",["2","4","6","8"],2,"عدد الرقم 0 هو ستة.","0 0 1 0 1 0 0 0"],
+["أي هذه الأعداد لا يمكن أن يكون عدداً ثنائياً؟",["1010","0110","1102","1111"],2,"فيه الرقم 2، والثنائي يحتوي 0 و 1 فقط."],
+["أي هذه الأعداد الثنائية يُعتبر بايتاً كاملاً (8 بت)؟",["1010","10110010","101","1011001011"],1,"عدّي الخانات في كل خيار."],
+["أي رقم من الآتي لا يمكن أن يكون بتاً؟",["0","1","9","كلها يمكن"],2,"البت إما 0 وإما 1."],
+["كل بت يمكن أن يكون 0 أو 1 فقط.",TF,0,""],
+["رمز المصباح 1. فما حالة المفتاح؟",["مغلق","مفتوح","مكسور","لا أعرف"],0,"المصباح المضيء يعني أن الدارة مغلقة."],
+["رمز المصباح 0. فما حالة المفتاح؟",["مغلق","مفتوح","مضيء","ثنائي"],1,"المصباح المطفأ يعني أن الدارة مفتوحة."],
+["قديماً، بماذا كان الإنسان يعدّ الأشياء في النظام العشري؟",["بأصابعه العشرة","بالحاسوب","بالبطارية","بالمصباح"],0,"كان يعدّ بأصابعه العشرة."],
+["عند العدّ بأصابع شخصين، الشخص الأول يمثل خانة:",["الآحاد","العشرات","المئات","الألوف"],0,"الأول الآحاد، والثاني العشرات."]
+];
+const $=id=>document.getElementById(id);
+let order,i,score,locked,muted=false,ac;
+function snd(f,d,t='sine',s=0,v=.15){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime+s);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+s+d);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+s);o.stop(ac.currentTime+s+d+.05)}catch(e){}}
+const good=()=>[523,659,784,1047].forEach((f,k)=>snd(f,.25,'triangle',k*.1));
+const bad=()=>{snd(220,.3,'sawtooth',0,.1);snd(150,.4,'sawtooth',.2,.1)};
+const win=()=>[523,659,784,659,784,1047,1319].forEach((f,k)=>snd(f,.3,'triangle',k*.13));
+function rain(a){for(let k=0;k<22;k++){const e=document.createElement('div');e.className='pop';e.textContent=a[k%a.length];e.style.left=Math.random()*95+'vw';e.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2300)}}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function setLamp(on){$('lamp').classList.toggle('on',on);$('sw').textContent=on?1:0}
+function start(){order=shuffle(Q.map((_,k)=>k));i=0;score=0;$('start').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');show()}
+function show(){
+const q=Q[order[i]];locked=false;setLamp(false);
+$('q').textContent=q[0];$('fb').textContent='';$('next').classList.add('hide');
+$('cnt').textContent=(i+1)+'/40';$('sc').textContent=score;$('pr').style.width=(i/40*100)+'%';
+const v=$('vis');if(q[4]){v.textContent=q[4];v.classList.remove('hide')}else v.classList.add('hide');
+const isTF=q[1]===TF;
+const idx=isTF?[0,1]:shuffle(q[1].map((_,k)=>k));
+const box=$('opts');box.innerHTML='';
+idx.forEach(k=>{const b=document.createElement('button');b.className='opt';b.textContent=q[1][k];b.onclick=()=>pick(b,k===q[2],box);b.dataset.c=k===q[2]?1:0;box.appendChild(b)});
+}
+function pick(b,ok,box){
+if(locked)return;locked=true;
+[...box.children].forEach(x=>{x.disabled=true;if(x.dataset.c==='1')x.classList.add('ok')});
+const q=Q[order[i]];
+if(ok){score++;$('sc').textContent=score;setLamp(true);good();rain(['🎉','⭐','💖','✨','🌸']);
+$('fb').innerHTML='🌟 أحسنتِ! إجابة صحيحة'+(q[3]?'<div class="ex">'+q[3]+'</div>':'')}
+else{b.classList.add('no');setLamp(false);bad();
+$('fb').innerHTML='😅 ليست صحيحة، حاولي في السؤال التالي'+'<div class="ex">'+(q[3]||'الإجابة الصحيحة باللون الأخضر.')+'</div>'}
+$('next').textContent=i===39?'عرض النتيجة 🏆':'السؤال التالي ➡️';$('next').classList.remove('hide');
+}
+function finish(){
+$('game').classList.add('hide');$('end').classList.remove('hide');$('fs').textContent=score;
+const st=score>=36?3:score>=26?2:score>=16?1:0;
+$('stars').textContent='⭐'.repeat(st)+'☆'.repeat(3-st);
+$('etitle').textContent=st===3?'أنتِ عبقرية النظام الثنائي! 👑':st===2?'ممتاز! أنتِ قريبة جداً 💖':st===1?'جيد! قليل من المراجعة وتصبحين نجمة 🌸':'لا بأس! راجعي الدرس وجرّبي مرة أخرى 💪';
+$('emsg').textContent='تذكّري: الحاسوب يستخدم النظام الثنائي (0 و 1)، وكل رقم منهما بت، وكل 8 بت بايت.';
+win();if(st>1)rain(['🎉','👑','⭐','💖','🎀']);
+}
+$('go').onclick=start;$('again').onclick=start;
+$('next').onclick=()=>{if(i===39)finish();else{i++;show()}};
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+</script>
+</body>
+</html>
